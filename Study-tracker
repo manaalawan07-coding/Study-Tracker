@@ -1,0 +1,33 @@
+# Student Study & Grade Tracker (Level 1 Python Project)
+
+print("=========================================")
+print("   🎓 STUDENT STUDY & GRADE TRACKER")
+print("=========================================")
+
+# 1. Get user input
+student_name = input("Enter your name: ")
+subject = input("Enter your favorite subject: ")
+hours = int(input("How many hours did you study this week? "))
+
+# 2. Calculate predicted score
+predicted_score = min(100, int(hours * 10))
+
+# 3. Display a text-based dashboard in the terminal
+print("\n--- 📊 YOUR DASHBOARD ---")
+print(f"Student : {student_name}")
+print(f"Subject : {subject}")
+print(f"Hours   : {hours} hrs")
+print(f"Score   : {predicted_score}%")
+
+# Simple visual progress bar
+bars = "█" * (predicted_score // 10)
+empty = "-" * (10 - (predicted_score // 10))
+print(f"Progress: [{bars}{empty}]")
+
+# 4. Feedback message
+if predicted_score >= 80:
+  print("Status  : Awesome job! You are ready for the exam! 🎉")
+elif predicted_score >= 50:
+  print("Status  : Good progress! Keep practicing. 👍")
+else:
+  print("Status  : Needs more study time. You got this! 💪")
